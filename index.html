@@ -1681,6 +1681,7 @@ const PROJECTS=[
   {name:"Spot",liner:"A desk Spotify playback controller",desc:"Physical hardware controller for Spotify designed to sit on your desk. ",tags:["ESP32","Spotify API","C++","Product Design"],github:"https://github.com/LukeBuonanno/Spot",image:"./spot.JPG"},
   {name:"Deck",liner:"An e-ink wristwatch based on the Seiko EPD",desc:"ESP32-powered watch with an e-ink display. Minimal, readable in sunlight, long battery life.",tags:["ESP32","E-Ink","C++","Wearable"],github:"https://github.com/LukeBuonanno/Deck",image:"./deck.jpg"},
   {name:"You're So Forgetful",liner:"A Modern Java ASCII choose your own adventure",desc:"A text-based Java game built entirely in ASCII. ",tags:["Java","ASCII","Game Design","CLI"],github:"https://lukebuonanno.github.io/you-resoforgetful/",image:"./forgetful.GIF"},
+  {name:"3D Prints",liner:"My print files on Printables",desc:"Download my 3D print files from Printables.",tags:["3D Printing","CAD"],github:"https://www.printables.com/@lemonystudios",button:"View on Printables",noImage:true},
   {name:"Bit",liner:"An embodied AI agent",desc:"Bit has not fully taken shape yet, currently the software is being written to be able to wire up an action toolbox to the llm.",tags:["Raspberry Pi 5","AI","Python","Robotics","Embedded"],github:"https://github.com/LukeBuonanno/Bit",image:"bit.jpg"},
 ];
 
@@ -1701,13 +1702,13 @@ PROJECTS.forEach((p,i)=>{
         </div>
       </div>
       <div class="proj-panel"><div class="proj-panel-inner">
-        <div class="proj-img-wrap">${img}</div>
+        ${p.noImage?'':`<div class="proj-img-wrap">${img}</div>`}
         <div>
           <p class="proj-desc">${p.desc}</p>
           <div class="proj-tags">${p.tags.map(t=>`<span class="proj-tag">${t}</span>`).join('')}</div>
          <a class="btn-github" href="${p.github}" target="_blank" rel="noopener">
   <svg viewBox="0 0 16 16" fill="currentColor" style="width:14px;height:14px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-  View on GitHub
+  ${p.button||'View on GitHub'}
 </a>
         </div>
       </div></div>
